@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Pricing — Saranay Food Trip</title>
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+</head>
+<body data-page="pricing">
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left"><a class="section-title" href="/index.html">Saranay Food Trip</a></div>
+      <div class="nav-right"><a class="nav-link" href="/stores.html">Stores</a><a class="nav-link" href="/onboard.html">Add Store</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="thq-section-padding center">
+      <h2 class="section-title">Pricing</h2>
+      <p class="section-content muted">Choose a plan to list your store — simple, transparent pricing.</p>
+
+      <div class="pricing-grid" style="margin-top:18px">
+        <div class="card pricing-tier" style="max-width:300px">
+          <h4>Free</h4>
+          <div style="font-weight:800;font-size:1.4rem">₱0 / month</div>
+          <p class="muted">Basic listing • 1 photo • Contact details</p>
+          <div style="margin-top:12px"><a class="btn btn-outline" href="/onboard.html">Get started</a></div>
+        </div>
+
+        <div class="card pricing-tier" style="max-width:300px;border:2px solid var(--color-primary)">
+          <h4>Featured</h4>
+          <div style="font-weight:800;font-size:1.4rem">₱199 / month</div>
+          <p class="muted">Featured placement • Menu support • 5 photos</p>
+          <div style="margin-top:12px"><a class="btn btn-primary" href="/onboard.html">Choose Featured</a></div>
+        </div>
+
+        <div class="card pricing-tier" style="max-width:300px">
+          <h4>Pro</h4>
+          <div style="font-weight:800;font-size:1.4rem">₱499 / month</div>
+          <p class="muted">Priority listing • Admin tools • Analytics</p>
+          <div style="margin-top:12px"><a class="btn btn-outline" href="/contact.html">Contact Sales</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Saranay Food Trip</div></footer>
+  <script src="/assets/js/global.js"></script>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</html>

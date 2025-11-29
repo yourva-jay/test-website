@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Add Your Store — Saranay Food Trip</title>
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+</head>
+<body data-page="onboard">
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left"><a class="section-title" href="/index.html">Saranay Food Trip</a></div>
+      <div class="nav-right"><a class="nav-link" href="/stores.html">Stores</a><a class="nav-link" href="/pricing.html">Pricing</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="thq-section-padding">
+      <h2 class="section-title">Add Your Store</h2>
+      <p class="section-content muted">Fill out this form and we'll review your listing.</p>
+
+      <div class="card form-panel" style="margin-top:12px">
+        <form id="onboard-form">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <input class="thq-input" name="store_name" placeholder="Store name" required />
+            <input class="thq-input" name="owner_name" placeholder="Owner / Contact name" required />
+            <input class="thq-input" name="phone" placeholder="Phone (e.g. +63 912...)" required />
+            <input class="thq-input" name="email" placeholder="Email" />
+            <input class="thq-input" name="category" placeholder="Category (BBQ, Drinks...)" />
+            <input class="thq-input" name="distance" placeholder="Distance (e.g. 0.5 km)" />
+          </div>
+
+          <div style="margin-top:12px">
+            <textarea class="textarea" name="description" placeholder="Short description" rows="4"></textarea>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <input class="thq-input" type="text" name="menu_1" placeholder="Menu item example: 'Adobo Rice — ₱90'"/>
+            <input class="thq-input" type="text" name="photo_url" placeholder="Photo URL (optional)"/>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn btn-primary">Submit Listing</button>
+            <div class="muted">We will review and publish your store.</div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Saranay Food Trip</div></footer>
+
+  <script src="/assets/js/global.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // onboard behavior: add store to local fallback so it appears on Stores page
+    document.getElementById('onboard-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const store = {
+        id: (fd.get('store_name')||'store-'+Date.now()).toString().trim().toLowerCase().replace(/\s+/g,'-'),
+        name: fd.get('store_name'),
+        img: fd.get('photo_url') || 'https://images.pexels.com/photos/1915963/pexels-photo-1915963.jpeg',
+        desc: fd.get('description')||'',
+        category: fd.get('category')||'',
+        distance: fd.get('distance')||'',
+        phone: fd.get('phone')||'',
+        menu: fd.get('menu_1') ? [{name: fd.get('menu_1'), price: ''}] : []
+      };
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('stores_fallback')||'[]'); } catch(e){ list = []; }
+      list.unshift(store);
+      localStorage.setItem('stores_fallback', JSON.stringify(list));
+      alert('Thanks — your listing was submitted (demo). It will appear in the Stores page for now.');
+      e.target.reset();
+      window.location.href = '/stores.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact — Saranay Food Trip</title>
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+</head>
+<body data-page="contact">
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left"><a class="section-title" href="/index.html">Saranay Food Trip</a></div>
+      <div class="nav-right"><a class="nav-link" href="/stores.html">Stores</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="thq-section-padding">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-content muted">Questions, partnerships, or adding multiple locations — drop us a message.</p>
+
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <div class="card">
+            <form id="contact-form">
+              <input class="thq-input" name="name" placeholder="Your name" required />
+              <input class="thq-input" name="email" placeholder="Email" required style="margin-top:8px"/>
+              <textarea class="textarea" name="message" placeholder="Message" rows="5" style="margin-top:8px"></textarea>
+              <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+                <button class="btn btn-primary" type="submit">Send Message</button>
+                <div class="muted">We'll get back to you within a few days.</div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside style="width:320px;min-width:260px">
+          <div class="card center">
+            <h4 style="margin:0">Saranay Food Trip</h4>
+            <div class="muted">Local food discovery • Saranay</div>
+            <div style="margin-top:8px" class="muted">Email: contact@yourdomain.com</div>
+            <div class="muted">Phone: +63 912 345 6789</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Saranay Food Trip</div></footer>
+
+  <script src="/assets/js/global.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    App.navInit && App.navInit();
+
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you — message sent (demo). To enable real email, we can add Formspree/Netlify or a backend.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

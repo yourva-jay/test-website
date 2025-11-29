@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>All Stores — Saranay Food Trip</title>
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+</head>
+<body data-page="stores">
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left">
+        <a class="section-title" href="/index.html">Saranay Food Trip</a>
+        <a class="nav-link" href="/stores.html">Stores</a>
+        <a class="nav-link" href="/stores.html#categories">Categories</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" href="/contact.html">Contact</a>
+        <a class="btn btn-primary" href="/onboard.html">Add Your Store</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="thq-section-padding">
+      <h2 class="section-title">Stores</h2>
+      <p class="section-content muted">Click a store to open its page.</p>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+        <input id="search-input" class="thq-input" placeholder="Search stores..." style="flex:1;max-width:640px"/>
+        <button id="search-go" class="btn btn-accent">Search</button>
+      </div>
+
+      <div id="stores-grid" class="stores-grid" style="margin-top:18px"></div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Saranay Food Trip</div></footer>
+
+  <script src="/assets/js/global.js"></script>
+  <script src="/assets/js/store-data.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // util to read query params
+    function qParam(key){ return new URL(window.location.href).searchParams.get(key); }
+    function escapeHtml(s=''){ return App.escapeHtml(s); }
+
+    // Render grid from STORES (global)
+    function renderGrid(list){
+      const grid = document.getElementById('stores-grid');
+      grid.innerHTML = '';
+      if (!list || list.length === 0) {
+        grid.innerHTML = '<div class="muted">No stores found.</div>';
+        return;
+      }
+      list.forEach(s => {
+        const el = document.createElement('article');
+        el.className = 'card store-card';
+        el.innerHTML = `
+          <img class="store-thumb" src="${escapeHtml(s.img)}" alt="${escapeHtml(s.name)}" />
+          <div class="store-body">
+            <div><div class="store-name">${escapeHtml(s.name)}</div><div class="store-meta">${escapeHtml(s.category)} • ${escapeHtml(s.distance||'')}</div></div>
+            <div class="store-actions"><a class="btn btn-outline" href="/store.html?id=${encodeURIComponent(s.id)}">View</a><a class="btn btn-primary" href="tel:${encodeURIComponent(s.phone||'')}">Call</a></div>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    // initial load: use STORES array and merge with localStorage fallback
+    function loadStores(){
+      const local = JSON.parse(localStorage.getItem('stores_fallback') || '[]');
+      let merged = (window.STORES||[]).slice();
+      // append local-only stores while avoiding id duplicates
+      const ids = new Set(merged.map(s=>s.id));
+      local.forEach(s => { if (!ids.has(s.id)) merged.unshift(s); });
+      // apply query filters
+      const q = qParam('search') || '';
+      const cat = qParam('category') || '';
+      let filtered = merged;
+      if (q) {
+        const lower = q.toLowerCase();
+        filtered = merged.filter(s => (s.name + ' ' + (s.desc||'') + ' ' + (s.category||'')).toLowerCase().includes(lower));
+      }
+      if (cat) {
+        filtered = filtered.filter(s => (s.category || '').toLowerCase() === cat.toLowerCase());
+      }
+      renderGrid(filtered);
+    }
+
+    document.getElementById('search-go').addEventListener('click', function(){
+      const q = document.getElementById('search-input').value.trim();
+      if (q) {
+        window.location.search = '?search=' + encodeURIComponent(q);
+      } else {
+        window.location.href = '/stores.html';
+      }
+    });
+
+    // prefill search input from query
+    (function init(){
+      document.getElementById('search-input').value = new URL(window.location.href).searchParams.get('search') || '';
+      loadStores();
+      App.navInit && App.navInit();
+    })();
+  </script>
+</body>
+</html>

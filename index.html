@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saranay Food Trip — Discover Local Favorites</title>
+  <link rel="stylesheet" href="/assets/css/global.css" />
+</head>
+<body data-page="index">
+  <!-- header -->
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left">
+        <a class="section-title" href="/index.html">Saranay Food Trip</a>
+        <a class="nav-link" href="/stores.html">Stores</a>
+        <a class="nav-link" href="/stores.html#categories">Categories</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" href="/contact.html">Contact</a>
+        <a class="btn btn-primary" href="/onboard.html">Add Your Store</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <main>
+    <section class="hero-section">
+      <video class="hero-video" autoplay loop muted playsinline src="https://videos.pexels.com/video-files/3967168/3967168-hd_2048_1080_24fps.mp4"></video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <h1 class="hero-title">Discover Your Local Favorites in Saranay</h1>
+        <p class="section-content">Find menus, contact details, and hidden gems near you.</p>
+
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <input id="global-search" class="thq-input" placeholder="Search for food, stalls, or categories..." style="flex:1;max-width:540px"/>
+          <button id="search-btn" class="btn btn-accent">Search</button>
+          <a class="btn btn-primary" href="/stores.html">Browse Stores</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="thq-section-padding container">
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <h2 class="section-title">Featured Stalls</h2>
+          <p class="section-content muted">Hand-picked places near you.</p>
+          <div id="featured-list" class="stores-grid" style="margin-top:12px">
+            <!-- small featured samples (fallback) -->
+            <article class="card store-card">
+              <img class="store-thumb" src="https://images.pexels.com/photos/3523068/pexels-photo-3523068.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="">
+              <div class="store-body">
+                <div><div class="store-name">Tita Rosa's BBQ Corner</div><div class="store-meta">0.3 km away</div></div>
+                <div class="store-actions"><a class="btn btn-outline" href="/store.html?id=tita-rosa">View</a></div>
+              </div>
+            </article>
+            <article class="card store-card">
+              <img class="store-thumb" src="https://images.pexels.com/photos/1745746/pexels-photo-1745746.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="">
+              <div class="store-body">
+                <div><div class="store-name">Lola's Fresh Halo-Halo</div><div class="store-meta">0.5 km away</div></div>
+                <div class="store-actions"><a class="btn btn-outline" href="/store.html?id=lola-halo">View</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside style="width:320px;min-width:260px">
+          <div class="card">
+            <h3 style="margin:0">Why list with us?</h3>
+            <p class="muted">Simple listing, more customers, fast approvals.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a class="btn btn-primary" href="/onboard.html">Add Your Store</a>
+              <a class="btn btn-outline" href="/pricing.html">Pricing</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="categories" class="thq-section-padding container">
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-content muted">Silog • BBQ • Drinks • Desserts • Home Specials</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn btn-outline" href="/stores.html?category=Silog">Silog Meals</a>
+        <a class="btn btn-outline" href="/stores.html?category=BBQ">BBQ</a>
+        <a class="btn btn-outline" href="/stores.html?category=Desserts">Desserts</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Saranay Food Trip — Built with ❤️
+    </div>
+  </footer>
+
+  <script src="/assets/js/global.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Basic search bound to stores page if user is there
+    document.getElementById('search-btn').addEventListener('click', function(){
+      const q = document.getElementById('global-search').value.trim();
+      if (!q) { window.location.href = '/stores.html'; return; }
+      window.location.href = '/stores.html?search=' + encodeURIComponent(q);
+    });
+  </script>
+</body>
+</html>

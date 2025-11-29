@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — Saranay Food Trip</title>
+  <link rel="stylesheet" href="/assets/css/global.css"/>
+</head>
+<body data-page="admin">
+  <header class="navigation">
+    <div class="nav-inner container">
+      <div class="nav-left"><a class="section-title" href="/index.html">Saranay Food Trip</a></div>
+      <div class="nav-right"><a class="nav-link" href="/stores.html">Stores</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="thq-section-padding">
+      <h2 class="section-title">Admin Dashboard (Demo)</h2>
+      <p class="section-content muted">Client-side demo: adds are stored in your browser (localStorage).</p>
+
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <div class="card">
+            <h4>Statistics</h4>
+            <div style="display:flex;gap:12px;margin-top:12px">
+              <div class="card" style="padding:12px"><div class="muted">Total Listings</div><div id="admin-total" style="font-weight:700;font-size:1.2rem">—</div></div>
+              <div class="card" style="padding:12px"><div class="muted">Pending</div><div style="font-weight:700;font-size:1.2rem">0</div></div>
+            </div>
+            <div style="margin-top:12px"><button id="refresh-admin" class="btn btn-outline">Refresh</button></div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h4>All Listings (local)</h4>
+            <div id="admin-list" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <aside style="width:360px;min-width:280px">
+          <div class="card">
+            <h4>Add Store (Admin)</h4>
+            <form id="admin-form">
+              <input class="thq-input" name="name" placeholder="Store name" required />
+              <input class="thq-input" name="img" placeholder="Photo URL" style="margin-top:8px" />
+              <input class="thq-input" name="category" placeholder="Category" style="margin-top:8px" />
+              <input class="thq-input" name="distance" placeholder="Distance" style="margin-top:8px" />
+              <input class="thq-input" name="phone" placeholder="Phone" style="margin-top:8px" />
+              <input class="thq-input" name="menu" placeholder="Menu item (optional)" style="margin-top:8px" />
+              <div style="margin-top:12px"><button class="btn btn-primary" type="submit">Add Store (local)</button></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Saranay Food Trip</div></footer>
+
+  <script src="/assets/js/global.js"></script>
+  <script src="/assets/js/store-data.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    App.navInit && App.navInit();
+
+    function refreshAdmin(){
+      const seed = (window.STORES || []).slice();
+      const local = JSON.parse(localStorage.getItem('stores_fallback') || '[]');
+      const merged = seed.concat(local);
+      document.getElementById('admin-total').textContent = merged.length;
+      const list = document.getElementById('admin-list');
+      list.innerHTML = merged.map(s => `<div class="card" style="padding:10px;margin-bottom:8px"><div style="font-weight:700">${s.name}</div><div class="muted">${s.category} • ${s.distance||''}</div><div style="margin-top:6px"><a class="btn btn-outline" href="store.html?id=${s.id}">View</a></div></div>`).join('') || '<div class="muted">No listings</div>';
+    }
+
+    document.getElementById('admin-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const store = {
+        id: (fd.get('name')||'store-'+Date.now()).toString().trim().toLowerCase().replace(/\s+/g,'-'),
+        name: fd.get('name'),
+        img: fd.get('img') || 'https://images.pexels.com/photos/1915963/pexels-photo-1915963.jpeg',
+        desc: '',
+        category: fd.get('category') || '',
+        distance: fd.get('distance') || '',
+        phone: fd.get('phone') || '',
+        menu: fd.get('menu') ? [{name:fd.get('menu'), price:''}] : []
+      };
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('stores_fallback')||'[]'); } catch(e){ list = []; }
+      list.unshift(store); localStorage.setItem('stores_fallback', JSON.stringify(list));
+      e.target.reset(); refreshAdmin();
+      alert('Added locally (demo). To persist across devices, connect a backend.');
+    });
+
+    document.getElementById('refresh-admin').addEventListener('click', refreshAdmin);
+    refreshAdmin();
+  </script>
+</body>
+</html>
